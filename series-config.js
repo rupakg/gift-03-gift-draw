@@ -35,7 +35,7 @@ const config = {
       "effort": "S",
       "skin": "warm",
       "accent": "#A8322D",
-      "appUrl": "",
+      "appUrl": "https://gift-01-wrap-calc.vercel.app/",
       "postUrl": ""
     },
     {
