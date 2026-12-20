@@ -4,7 +4,7 @@ const config = {
   "titlePattern": "Playing Santa, Unwrapping Gift {n}: {app}",
   "disclaimer": "Disclaimer: Provided as-is, with no warranty. Use at your own risk.",
   "licenseUrl": "https://opensource.org/license/mit",
-  "hubUrl": "",
+  "hubUrl": "https://playing-santa-hub.vercel.app/",
   "newsletterUrl": "",
   "introPostUrl": "",
   "gifts": [
