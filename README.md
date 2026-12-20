@@ -2,7 +2,7 @@
 
 Draw names for a gift exchange. Add the names, say who should not draw whom, and get one private link per person. Part of the "Playing Santa: Gifts Unwrapped" series. Free, MIT licensed, provided as-is.
 
-**Fun-grade secrecy: the organizer and anyone with the group link may be able to work out the pairings.** Each link holds only its own person's pairing, lightly scrambled (not encrypted). Whoever runs the draw sees every link, and anyone who collects several links or reads the code can unscramble them. Use it for fun exchanges, not for anything that must stay secret.
+**Fun-grade secrecy: the organizer may be able to work out the pairings.** Each link holds only its own person's pairing, lightly scrambled (not encrypted). Whoever runs the draw sees every link, and anyone who collects several links or reads the code can unscramble them. Use it for fun exchanges, not for anything that must stay secret.
 
 ## Stack
 

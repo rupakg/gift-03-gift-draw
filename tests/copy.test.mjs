@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-const SENTENCE = "Fun-grade secrecy: the organizer and anyone with the group link may be able to work out the pairings.";
+const SENTENCE = "Fun-grade secrecy: the organizer may be able to work out the pairings.";
 
 test("the fun-grade secrecy sentence is on the setup, links and receiver views", () => {
   assert.equal(html.split(SENTENCE).length - 1, 3);
