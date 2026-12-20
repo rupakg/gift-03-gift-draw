@@ -204,6 +204,7 @@ code, kbd { font-family: var(--font-mono); font-size: 0.9em; }
 /* Author credit and Follow row: always their own full-width, centered lines (also in the 2-column footer at 600px+). */
 .site-footer .footer-credit, .site-footer .footer-follow { grid-column: 1 / -1; max-width: none; justify-content: center; text-align: center; }
 .site-footer .footer-follow { column-gap: var(--space-1); }
+.site-footer .footer-follow { margin-top: calc(-1 * var(--space-4)); } /* pulls Follow up under the credit; its 44px tap height supplies the visual gap */
 .site-footer .footer-follow a { padding-inline: var(--space-1); }
 .eyebrow { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: var(--tracking-wide); color: var(--muted); margin: 0 0 var(--space-3); }
 
