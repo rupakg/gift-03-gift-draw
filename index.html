@@ -1,23 +1,23 @@
 <!doctype html>
 <!-- Per-app edits: data-gift (gift number from series-config), data-skin, title/meta below, and the <main> content. -->
-<html lang="en" data-skin="warm" data-gift="1">
+<html lang="en" data-skin="warm" data-gift="3">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>APP NAME</title>
-  <meta name="description" content="REPLACE: one sentence on what this gift does.">
+  <title>Gift Draw</title>
+  <meta name="description" content="Draw names for a gift exchange. Add the names and any couples, then send each person their own private link. No sign-up, nothing stored on a server.">
   <meta name="theme-color" content="#FBF6EE">
 
   <!-- Open Graph and Twitter. Replace the REPLACE_ME host after the Vercel URL exists.
        Per-app image slot: /og/og.png (1200x630). Never change it after release. -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="APP NAME">
-  <meta property="og:description" content="REPLACE: one sentence on what this gift does.">
+  <meta property="og:title" content="Gift Draw">
+  <meta property="og:description" content="Draw names for a gift exchange. Add the names and any couples, then send each person their own private link. No sign-up, nothing stored on a server.">
   <meta property="og:image" content="https://REPLACE_ME.vercel.app/og/og.png">
   <meta property="og:url" content="https://REPLACE_ME.vercel.app/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="APP NAME">
-  <meta name="twitter:description" content="REPLACE: one sentence on what this gift does.">
+  <meta name="twitter:title" content="Gift Draw">
+  <meta name="twitter:description" content="Draw names for a gift exchange. Add the names and any couples, then send each person their own private link. No sign-up, nothing stored on a server.">
   <meta name="twitter:image" content="https://REPLACE_ME.vercel.app/og/og.png">
 
   <link rel="icon" href="data:,">
@@ -30,15 +30,139 @@
 
   <main class="site-main" id="main" tabindex="-1">
     <div class="container container--narrow">
-      <p class="eyebrow" id="gift-eyebrow"></p>
-      <h1 class="fx-fade-rise" id="app-title">APP NAME</h1>
-      <p class="fx-fade-rise" style="--i: 1">REPLACE: what this gift does, in a sentence or two.</p>
 
-      <!-- App content goes here -->
+      <!-- ===== Organizer: set up the draw ===== -->
+      <section id="view-setup" aria-labelledby="app-title">
+        <div class="tags-hero" id="tags-hero" aria-hidden="true"></div>
+        <p class="eyebrow" id="gift-eyebrow"></p>
+        <h1 class="fx-fade-rise" id="app-title">Gift Draw</h1>
+        <p class="fx-fade-rise lede" style="--i: 1">Add the names, say who should not draw whom, and get one private link per person. Everything happens in your browser: no sign-up, nothing stored on a server.</p>
+
+        <div class="bezel fx-fade-rise" style="--i: 2">
+          <form class="card setup" id="setup" novalidate autocomplete="off">
+            <h2 class="h-sm">The group</h2>
+            <label for="in-title">Name of the draw <span class="opt">(optional)</span></label>
+            <input id="in-title" type="text" maxlength="100" placeholder="Family gift swap 2026" enterkeyhint="next">
+
+            <label for="in-names">Who is taking part?</label>
+            <textarea id="in-names" rows="6" spellcheck="false" aria-describedby="names-hint names-count" placeholder="Alex&#10;Sam&#10;Pat&#10;Jo"></textarea>
+            <p class="hint" id="names-hint">One name per line, or separated by commas. 2 to <span id="cap-people"></span> people; each name must be different.</p>
+            <p class="hint count" id="names-count" role="status" aria-live="polite"></p>
+
+            <h2 class="h-sm">Who should not draw whom? <span class="opt">(optional)</span></h2>
+            <p class="hint">Nobody ever draws themselves. Add couples or any other pair that should not be matched.</p>
+            <fieldset class="rule-form">
+              <legend class="visually-hidden">Add a rule</legend>
+              <div><label for="rule-a">First person</label><select id="rule-a"></select></div>
+              <div><label for="rule-type">Rule</label>
+                <select id="rule-type">
+                  <option value="couple">Couple: neither draws the other</option>
+                  <option value="oneway">First cannot draw second</option>
+                </select></div>
+              <div><label for="rule-b">Second person</label><select id="rule-b"></select></div>
+              <button type="button" class="btn btn--ghost" id="add-rule">Add rule</button>
+            </fieldset>
+            <p class="hint" id="rule-status" role="status" aria-live="polite"></p>
+            <ul class="rule-list" id="rule-list"></ul>
+            <label class="tap-row"><input type="checkbox" id="in-noswaps"><span>No swaps: if Pat draws Sam, Sam does not draw Pat</span></label>
+
+            <h2 class="h-sm">Details everyone sees <span class="opt">(optional)</span></h2>
+            <div class="grid2">
+              <div><label for="in-budget">Budget</label><input id="in-budget" type="text" maxlength="60" placeholder="About $25" enterkeyhint="next"></div>
+              <div><label for="in-note">A note</label><input id="in-note" type="text" maxlength="300" placeholder="Gifts open on the 24th" enterkeyhint="done"></div>
+            </div>
+
+            <div class="fail-box" id="fail-box" role="alert" hidden>
+              <p class="fail-head" id="fail-head"></p>
+              <p id="fail-detail"></p>
+              <p id="fail-relax-intro" class="fail-sub"></p>
+              <ul class="relax-list" id="relax-list"></ul>
+            </div>
+            <p class="errors" id="errors" role="alert"></p>
+
+            <div class="actions-row">
+              <button type="submit" class="btn" id="draw-btn">Draw names</button>
+            </div>
+          </form>
+        </div>
+
+        <section class="card saved-panel" id="saved-panel" aria-labelledby="saved-h" hidden>
+          <h2 class="h-sm" id="saved-h">Your last draw is still here</h2>
+          <p class="hint">It was saved in this browser only, so you can fetch a link you lost. Change anything above and it is cleared.</p>
+          <button type="button" class="btn btn--ghost" id="saved-show">Show my links again</button>
+        </section>
+
+        <aside class="note-card secrecy" aria-labelledby="sec-h-a">
+          <h2 class="h-sm" id="sec-h-a">How private is it?</h2>
+          <p class="secrecy-line"><strong>Fun-grade secrecy: the organizer and anyone with the group link may be able to work out the pairings.</strong></p>
+          <p>Each person gets a link that holds only their own pairing, lightly scrambled so it is not readable at a glance. It is not encryption. Whoever runs the draw can see every link, and anyone who collects several links, or reads the open-source code, can unscramble them. Use it for fun exchanges, not for anything that must stay secret.</p>
+        </aside>
+      </section>
+
+      <!-- ===== Organizer: the links ===== -->
+      <section id="view-links" aria-labelledby="links-h" hidden>
+        <div class="shuffle" id="shuffle" aria-hidden="true"></div>
+        <p class="eyebrow" id="links-eyebrow"></p>
+        <h1 id="links-h" tabindex="-1">The names are drawn</h1>
+        <p class="lede" id="links-lede"></p>
+        <div class="note-card care">
+          <p><strong>Send each person only their own link.</strong> Do not open anyone else's, because opening a link shows the name inside. If you are taking part, open just your own.</p>
+        </div>
+        <ol class="link-list" id="link-list"></ol>
+        <p class="hint" id="link-status" role="status" aria-live="polite"></p>
+        <label for="link-fallback" class="visually-hidden">Link to copy</label>
+        <input id="link-fallback" type="text" readonly hidden>
+        <div class="actions-row">
+          <button type="button" class="btn btn--ghost" id="back-edit">Back to editing</button>
+          <button type="button" class="btn btn--ghost" id="draw-again">Draw again</button>
+        </div>
+        <p class="hint">Draw again makes a new set of pairings, so send everyone their new link; the old links no longer match.</p>
+        <aside class="note-card secrecy" aria-labelledby="sec-h-b">
+          <h2 class="h-sm" id="sec-h-b">About the secrecy</h2>
+          <p class="secrecy-line"><strong>Fun-grade secrecy: the organizer and anyone with the group link may be able to work out the pairings.</strong></p>
+          <p>Each link holds only one pairing, lightly scrambled, not encrypted. This page keeps your draw in this browser so you can fetch a lost link; clear your browser data to remove it.</p>
+        </aside>
+      </section>
+
+      <!-- ===== Receiver: one private link ===== -->
+      <section id="view-reveal" aria-labelledby="hi-h" hidden>
+        <p class="eyebrow" id="rv-title"></p>
+        <h1 id="hi-h" tabindex="-1">Hello</h1>
+        <p class="lede" id="rv-lede"></p>
+        <div class="box-stage" id="box-stage">
+          <div class="box-wrap" id="box-wrap"></div>
+          <div class="reveal-card" id="reveal-card" hidden>
+            <p class="eyebrow">You are giving a gift to</p>
+            <p class="reveal-name" id="reveal-name" tabindex="-1"></p>
+            <dl class="reveal-facts" id="reveal-facts"></dl>
+          </div>
+        </div>
+        <p class="hint" id="reveal-status" role="status" aria-live="polite"></p>
+        <div class="actions-row">
+          <button type="button" class="btn" id="reveal-btn" aria-expanded="false">Reveal who I drew</button>
+        </div>
+        <div class="note-card care">
+          <p id="rv-care"></p>
+        </div>
+        <aside class="note-card secrecy" aria-labelledby="sec-h-c">
+          <h2 class="h-sm" id="sec-h-c">About the secrecy</h2>
+          <p class="secrecy-line"><strong>Fun-grade secrecy: the organizer and anyone with the group link may be able to work out the pairings.</strong></p>
+          <p>This link holds only your pairing, lightly scrambled, not encrypted. Do not forward it.</p>
+        </aside>
+        <div class="actions-row"><a class="btn btn--ghost" id="make-own" href="./">Run a draw of your own</a></div>
+      </section>
+
+      <!-- ===== Bad link ===== -->
+      <section id="view-error" aria-labelledby="err-h" hidden>
+        <h1 id="err-h" tabindex="-1">This link does not open</h1>
+        <p class="lede" id="err-msg"></p>
+        <p>Ask the organizer to send it again, or run a draw of your own.</p>
+        <a class="btn" href="./">Run a draw</a>
+      </section>
 
       <p class="data-as-of" id="data-as-of" hidden></p>
 
-      <div class="share">
+      <div class="share" id="share-block">
         <button type="button" class="btn" id="share-btn">Share this gift</button>
         <p class="data-as-of" id="share-status" role="status" aria-live="polite"></p>
         <input id="share-fallback" type="text" readonly hidden aria-label="Link to copy">
