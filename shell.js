@@ -29,7 +29,26 @@ export function renderFooter(target, gift) {
     el("a", { href: config.hubUrl || "#", text: "All the gifts" }),
     el("span", { class: "badge", text: `Gift ${gift.n}` }) // never show a total
   );
-  target.replaceChildren(el("div", { class: "container" }, el("p", { text: config.disclaimer }), links));
+  target.replaceChildren(el("div", { class: "container" }, el("p", { text: config.disclaimer }), links, ...authorCredit()));
+}
+
+// "Made with <heart> by <author>" plus a Follow row, rendered from config.author. Same markup in the hub and Next.js footers.
+export function authorCredit() {
+  const a = config.author;
+  const made = el(
+    "p",
+    { class: "footer-credit" },
+    "Made with ",
+    el("span", { role: "img", "aria-label": "love", text: "\u2764\uFE0F" }),
+    " by ",
+    el("a", { href: a.url, rel: "noopener", text: a.name })
+  );
+  const follow = el("div", { class: "footer-links" }, el("span", { text: "Follow:" }));
+  a.follow.forEach((f, i) => {
+    if (i > 0) follow.append(el("span", { "aria-hidden": "true", text: "|" }));
+    follow.append(el("a", { href: f.url, rel: "noopener", text: f.label }));
+  });
+  return [made, follow];
 }
 
 export function applyGiftTheme(gift) {
