@@ -47,7 +47,7 @@ const config = {
       "effort": "M",
       "skin": "warm",
       "accent": "#1E6B3A",
-      "appUrl": "",
+      "appUrl": "https://gift-02-advent-calendar.vercel.app/",
       "postUrl": ""
     },
     {
