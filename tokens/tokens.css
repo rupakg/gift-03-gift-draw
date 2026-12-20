@@ -191,11 +191,14 @@ code, kbd { font-family: var(--font-mono); font-size: 0.9em; }
 /* Layout shell */
 .container { width: 100%; max-width: var(--shell-max); margin-inline: auto; padding-left: var(--shell-pad-l); padding-right: var(--shell-pad-r); }
 .container--narrow { max-width: var(--shell-narrow); }
-.site-header { padding-top: calc(var(--space-4) + var(--safe-top)); padding-bottom: var(--space-4); }
+.site-header { padding-top: calc(var(--space-4) + var(--safe-top)); padding-bottom: var(--space-4); background: var(--surface-2); border-bottom: 1px solid var(--border); }
 .site-header .container { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
 .site-brand { display: inline-flex; align-items: center; min-height: var(--tap); font-family: var(--font-display); font-weight: 600; letter-spacing: var(--tracking-tight); color: var(--text); text-decoration: none; }
 .site-main { flex: 1; padding-block: var(--space-7) var(--space-8); }
-.site-footer { border-top: 1px solid var(--border); padding-top: var(--space-6); padding-bottom: calc(var(--space-6) + var(--safe-bottom)); color: var(--muted); font-size: var(--text-sm); }
+/* Hero band: full-bleed title area in the surface-2 tint, set apart from the main content (header and footer use the same tint). */
+.hero-band { background: var(--surface-2); border-bottom: 1px solid var(--border); padding-block: var(--space-6) var(--space-7); margin-bottom: var(--space-7); }
+.site-main:has(> .hero-band) { padding-top: 0; }
+.site-footer { background: var(--surface-2); border-top: 1px solid var(--border); padding-top: var(--space-6); padding-bottom: calc(var(--space-6) + var(--safe-bottom)); color: var(--muted); font-size: var(--text-sm); }
 .site-footer .container { display: grid; gap: var(--space-3); }
 .site-footer p { margin: 0; }
 .site-footer a { color: var(--text); }
