@@ -201,6 +201,8 @@ code, kbd { font-family: var(--font-mono); font-size: 0.9em; }
 .site-footer a { color: var(--text); }
 .footer-links a { display: inline-flex; align-items: center; min-height: var(--tap); }
 .footer-links { display: flex; gap: var(--space-2) var(--space-5); flex-wrap: wrap; align-items: center; }
+/* Author credit and Follow row: always their own full-width, centered lines (also in the 2-column footer at 600px+). */
+.site-footer .footer-credit, .site-footer .footer-follow { grid-column: 1 / -1; max-width: none; justify-content: center; text-align: center; }
 .eyebrow { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: var(--tracking-wide); color: var(--muted); margin: 0 0 var(--space-3); }
 
 /* Components */

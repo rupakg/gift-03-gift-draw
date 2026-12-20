@@ -43,7 +43,7 @@ export function authorCredit() {
     " by ",
     el("a", { href: a.url, rel: "noopener", text: a.name })
   );
-  const follow = el("div", { class: "footer-links" }, el("span", { text: "Follow:" }));
+  const follow = el("div", { class: "footer-links footer-follow" }, el("span", { text: "Follow:" }));
   a.follow.forEach((f, i) => {
     if (i > 0) follow.append(el("span", { "aria-hidden": "true", text: "|" }));
     follow.append(el("a", { href: f.url, rel: "noopener", text: f.label }));
