@@ -1,0 +1,14 @@
+{
+  "name": "gift-draw",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Gift Draw: a secret gift exchange with one private link per person. Plain HTML/CSS/JS, no dependencies.",
+  "scripts": {
+    "lint": "node scripts/lint.mjs",
+    "build": "node scripts/check-repo.mjs",
+    "test": "node --test tests/"
+  },
+  "engines": { "node": ">=20" }
+}
