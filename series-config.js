@@ -59,7 +59,7 @@ const config = {
       "effort": "M",
       "skin": "warm",
       "accent": "#0F6B5C",
-      "appUrl": "",
+      "appUrl": "https://gift-03-gift-draw.vercel.app/",
       "postUrl": ""
     },
     {

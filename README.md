@@ -45,7 +45,7 @@ Caps: 2 to 30 people, 30 characters per name, 50 title, 30 budget, 140 note, 60 
 
 - `draw.js` pure logic (rules, matching, search, diagnosis); `link.js` link format; `art.js` SVG builders; `app.js` UI wiring; `styles.css`
 - `shell.js`, `share.js`, `series-config.*`, `tokens/`, `scripts/check-repo.mjs`, `scripts/lint.mjs` come from the plain template (do not edit)
-- `og/og.png` original Open Graph image (1200 x 630); replace the `REPLACE_ME` host in `index.html` once the Vercel URL exists
+- `og/og.png` original Open Graph image (1200 x 630); its OG tags point at https://gift-03-gift-draw.vercel.app/
 
 ## Attributions
 
