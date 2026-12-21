@@ -24,7 +24,7 @@ const config = {
   "licenseUrl": "https://opensource.org/license/mit",
   "hubUrl": "https://playing-santa-hub.vercel.app/",
   "newsletterUrl": "",
-  "introPostUrl": "",
+  "introPostUrl": "https://rupakganguly.com/posts/playing-santa-gifts-unwrapped-free-gift-apps-one-a-day/",
   "gifts": [
     {
       "n": 1,
