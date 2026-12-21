@@ -83,7 +83,7 @@ const config = {
       "effort": "S",
       "skin": "utility",
       "accent": "#1F5F8B",
-      "appUrl": "",
+      "appUrl": "https://gift-05-tag-it.vercel.app/",
       "postUrl": ""
     },
     {
