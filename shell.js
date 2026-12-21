@@ -25,8 +25,8 @@ export function renderFooter(target, gift) {
   const links = el(
     "div",
     { class: "footer-links" },
-    el("a", { href: config.licenseUrl, rel: "noopener", text: "MIT License" }),
-    el("a", { href: config.hubUrl || "#", text: "All the gifts" }),
+    el("a", { href: config.licenseUrl, target: "_blank", rel: "noopener", text: "MIT License" }),
+    el("a", { href: config.hubUrl || "#", target: "_blank", rel: "noopener", text: "All the gifts" }),
     el("span", { class: "badge", text: `Gift ${gift.n}` }) // never show a total
   );
   target.replaceChildren(el("div", { class: "container" }, el("p", { text: config.disclaimer }), links, ...authorCredit()));
@@ -41,12 +41,12 @@ export function authorCredit() {
     "Made with ",
     el("span", { role: "img", "aria-label": "love", text: "\u2764\uFE0F" }),
     " by ",
-    el("a", { href: a.url, rel: "noopener", text: a.name })
+    el("a", { href: a.url, target: "_blank", rel: "noopener", text: a.name })
   );
   const follow = el("div", { class: "footer-links footer-follow" }, el("span", { text: "Follow:" }));
   a.follow.forEach((f, i) => {
     if (i > 0) follow.append(el("span", { "aria-hidden": "true", text: "|" }));
-    follow.append(el("a", { href: f.url, rel: "noopener", text: f.label }));
+    follow.append(el("a", { href: f.url, target: "_blank", rel: "noopener", text: f.label }));
   });
   return [made, follow];
 }
