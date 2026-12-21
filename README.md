@@ -1,8 +1,27 @@
 # Gift Draw (Gift 3)
 
-Draw names for a gift exchange. Add the names, say who should not draw whom, and get one private link per person. Part of the "Playing Santa: Gifts Unwrapped" series. Free, MIT licensed, provided as-is.
+Draw names for a gift exchange. Add the names, say who should not draw whom, and get one private link per person. Part of the Playing Santa: Gifts Unwrapped series. Find every gift at the [Gifting Apps Hub](https://playing-santa-hub.vercel.app/). Free, MIT licensed, provided as-is.
 
 **Fun-grade secrecy: the organizer may be able to work out the pairings.** Each link holds only its own person's pairing, lightly scrambled (not encrypted). Whoever runs the draw sees every link, and anyone who collects several links or reads the code can unscramble them. Use it for fun exchanges, not for anything that must stay secret.
+
+## How to use
+
+**Organizer**
+
+1. Give the draw a name, then add everyone under **Who is taking part?** (2 to 30 people, one name each).
+2. Add rules under **Who should not draw whom?** if you need them. Pick **Couple: neither draws the other** or **First cannot draw second**, choose the people and press **Add rule**. Nobody ever draws themselves.
+3. Under **Details everyone sees**, add a **Budget** and a **Note** if you like.
+4. Press **Draw names**. If no draw is possible, the app tells you which rule to relax and gives you a button to remove it.
+5. Copy each person's private link and send it to that person only. Check the **How private is it?** note first.
+6. Lost a link? Press **Show my links again** and the app rebuilds them from your last draw. Press **Draw again** for a fresh draw, or **Back to editing** to change the setup.
+
+**Everyone else**
+
+1. Open your link. You will see a wrapped box.
+2. Press **Reveal who I drew** to see your person. Press it again to hide the name.
+3. Keep it secret!
+
+This is fun-grade secrecy: the organizer may be able to work out the pairings.
 
 ## Stack
 
