@@ -1,6 +1,10 @@
 # Gift Draw (Gift 3)
 
-Draw names for a gift exchange. Add the names, say who should not draw whom, and get one private link per person. Part of the Playing Santa: Gifts Unwrapped series. Find every gift at the [Gifting Apps Hub](https://playing-santa-hub.vercel.app/). Free, MIT licensed, provided as-is.
+Draw names for a gift exchange. Add the names, say who should not draw whom, and get one private link per person. Free, MIT licensed, provided as-is.
+
+Part of the Playing Santa: Gifts Unwrapped series. Find every gift at the [Gifting Apps Hub](https://playing-santa-hub.vercel.app/).
+
+Try it: [Gift Draw](https://gift-03-gift-draw.vercel.app/)
 
 **Fun-grade secrecy: the organizer may be able to work out the pairings.** Each link holds only its own person's pairing, lightly scrambled (not encrypted). Whoever runs the draw sees every link, and anyone who collects several links or reads the code can unscramble them. Use it for fun exchanges, not for anything that must stay secret.
 
