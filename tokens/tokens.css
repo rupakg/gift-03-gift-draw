@@ -275,4 +275,6 @@ input[type="checkbox"], input[type="radio"] { min-height: 0; min-width: 0; width
 @media (max-width: 599px) {
   .btn { width: 100%; }                       /* full-width primary actions on phones */
   .site-footer .container { gap: var(--space-2); }
+  /* Center the links row (MIT License ...) and pull it up under the disclaimer; its 44px tap height supplies the gap. */
+  .site-footer .container > .footer-links:not(.footer-follow) { justify-content: center; margin-top: calc(-1 * var(--space-3)); }
 }
