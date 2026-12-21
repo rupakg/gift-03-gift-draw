@@ -95,7 +95,7 @@ const config = {
       "effort": "S",
       "skin": "utility",
       "accent": "#8C3B5A",
-      "appUrl": "",
+      "appUrl": "https://gift-06-prompt-wrapping-station.vercel.app/",
       "postUrl": ""
     },
     {
