@@ -71,7 +71,7 @@ const config = {
       "effort": "S",
       "skin": "warm",
       "accent": "#14607A",
-      "appUrl": "",
+      "appUrl": "https://gift-04-snow-globe.vercel.app/",
       "postUrl": ""
     },
     {
