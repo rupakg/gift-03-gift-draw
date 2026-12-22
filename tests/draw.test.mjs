@@ -49,7 +49,7 @@ test("3 people + one couple: impossible (two people would both have to draw the 
   assert.deepEqual(r.stuck.pool, ["P3"]);
   assert.deepEqual(r.relax, { kind: "any-one-of", ids: [0], labels: ["P1 and P2 (a couple): neither draws the other"] });
 });
-test("3 people + a one-way rule is still drawable and the rule is honoured", () => {
+test("3 people + a one-way rule is still drawable and the rule is honored", () => {
   const setup = { names: people(3), rules: [oneway("P1", "P2")] };
   for (let seed = 1; seed <= 50; seed++) {
     const r = drawFromSeed(setup, seed);

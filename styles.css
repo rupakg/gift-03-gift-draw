@@ -2,7 +2,7 @@
 @import url("tokens/tokens.css");
 @import url("tokens/motion.css");
 
-/* App-specific styles go below. Use token variables only; no hard-coded colours. */
+/* App-specific styles go below. Use token variables only; no hard-coded colors. */
 .share { margin-top: var(--space-6); display: grid; gap: var(--space-3); justify-items: start; }
 .share input { width: 100%; max-width: 32rem; }
 .site-main { min-width: 0; max-width: 100%; overflow-x: clip; color-scheme: light; --xmas-red: #B3202A; --xmas-gold: #A9761A; } /* red and gold sit beside the gift accent (series-config); decorative art only */
