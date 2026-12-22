@@ -1,5 +1,7 @@
 # Gift Draw (Gift 3)
 
+![Gift Draw preview](og/og.png)
+
 Draw names for a gift exchange. Add the names, say who should not draw whom, and get one private link per person. Free, MIT licensed, provided as-is.
 
 Part of the Playing Santa: Gifts Unwrapped series. Find every gift at the [Gifting Apps Hub](https://playing-santa-hub.vercel.app/).
